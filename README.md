@@ -122,6 +122,7 @@ The full list, including SMTP, OAuth providers, CORS, and recovery tuning, is do
 
 ```bash
 uv sync
-uv run pytest
+uv run pytest                 # full suite
+uv run pytest --testmon       # incremental tests
 uv run alembic upgrade head
 ```

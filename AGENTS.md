@@ -35,7 +35,8 @@ See `pyproject.toml`.
 
 ```bash
 uv sync                                              # install deps from uv.lock
-uv run pytest                                        # run the test suite
+uv run pytest                                        # FULL suite (branch-final gate)
+uv run pytest --testmon                              # incremental tests and review fixups
 uv run pytest tests/core/test_tasks.py               # run a single test file
 uv run pytest -k status_sync                         # run tests matching a name
 uv run ruff check .                                  # lint
@@ -48,7 +49,9 @@ uv run pytest tests/e2e/ -m real_upstream             # real upstream e2e (fallb
 uv run uvicorn mineru_gateway.main:create_app --factory --port 8000 --workers 1
 ```
 
-**Before considering work done, run:** `uv run ruff check . && uv run ruff format --check . && uv run pytest`.
+**Per-commit gate:** `uv run ruff check . && uv run ruff format --check . && uv run pytest --testmon`.
+
+**Branch-final gate (before declaring a feature done):** `uv run ruff check . && uv run ruff format --check . && uv run pytest`.
 
 Install pre-commit hooks (`uv run pre-commit install`) to auto-run ruff-check, ruff-format, and uv-lock before commit.
 
@@ -175,7 +178,8 @@ test(auth): cover anonymous passthrough toggle
   test process and ambient `GATEWAY_*` env vars are stripped (`tests/conftest.py`;
   e2e subprocess gateways apply the same scrub). Pass config via explicit
   `Settings(...)` kwargs in fixtures - never depend on `.env`.
-- Run the whole suite before finishing: `uv run pytest`.
+- For dependency, migration, template, test data or subprocess changes, run
+  the relevant tests without `--testmon`.
 
 ## Configuration reference
 
